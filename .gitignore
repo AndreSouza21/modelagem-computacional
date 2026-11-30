@@ -1,0 +1,17 @@
+# videos e dados grandes (ficam no Google Drive, nao no GitHub)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.nc
+
+# saidas geradas pelo notebook
+saida/
+runs/
+dataset_yolo/
+resultados_pluma/
+
+# arquivos temporarios do Colab e do Jupyter
+.ipynb_checkpoints/
+__pycache__/
