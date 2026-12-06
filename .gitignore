@@ -18,3 +18,9 @@ __pycache__/
 
 # utilitario local de edicao do notebook (nao faz parte do projeto)
 .nbedit.py
+
+# execucao local: dados copiados do Drive e ambiente virtual
+dados_locais/
+.venv/
+*.grib
+*.idx
