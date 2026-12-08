@@ -1,4 +1,4 @@
-**VIDEO DE APRESENTAÇÃO: https://youtu.be/XFRYe9O5cZ8**
+**VÍDEO DE APRESENTAÇÃO: https://youtu.be/XFRYe9O5cZ8**
 
 
 # Detecção e análise de pluma em vídeo
