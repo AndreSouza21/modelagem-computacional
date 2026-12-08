@@ -15,29 +15,49 @@ O notebook `deteccao_pluma_video.ipynb` detecta, segmenta e caracteriza a pluma 
 | `requirements.txt` | versões usadas na execução local |
 | `docs/convencoes.md` | padrão de commits, branches e código |
 | `docs/contexto_projeto_pluma.md`, `docs/tutorial_pendencias.md` | contexto e plano das etapas |
+| `docs/dados_drive/` | dados prontos para copiar para a pasta do Drive (vídeo principal, ERA5, peso do YOLO) — ver seção Dados |
 | `atividade-19-10-deteccao-pluma-img/` | atividade anterior (segmentação em imagem única) |
 
 ## Dados
 
-Os vídeos, os quadros extraídos, os pesos do YOLO e o arquivo do ERA5 ficam fora do Git, porque passam do limite de 100 MB do GitHub. A pasta de dados tem esta estrutura:
+Os arquivos de dados leves já estão versionados neste repositório, em `docs/dados_drive/`. Antes de rodar, copie-os para a pasta de dados que o notebook lê. Os vídeos grandes de teste não vêm no repositório (passam do limite de 100 MB do GitHub) e são opcionais.
+
+No Colab, a pasta de dados é `MyDrive/modelagem`. Na execução local, é `dados_locais/modelagem` (ignorada pelo Git).
+
+### O que já vem no repositório (em `docs/dados_drive/`)
+
+| No repositório | Copiar para (dentro de `modelagem/`) |
+|---|---|
+| `docs/dados_drive/Incendio_Pluma.mp4` | raiz: `modelagem/Incendio_Pluma.mp4` |
+| `docs/dados_drive/era5/era5_incendio_20261127.grib` | `modelagem/era5/era5_incendio_20261127.grib` |
+| `docs/dados_drive/modelos/yolo_pluma_exp02.pt` | `modelagem/modelos/yolo_pluma_exp02.pt` |
+
+Copie mantendo as subpastas. Se a pasta `era5/` ou `modelos/` ainda não existir dentro de `modelagem/`, **crie-as** (os nomes têm de ser exatamente esses). O jeito mais simples é copiar a árvore inteira de `docs/dados_drive/` para dentro de `modelagem/`, de uma vez.
+
+Depois da cópia, a pasta de dados fica assim:
 
 ```
 modelagem/
-├── Incendio_Pluma.mp4          # video principal (CNN Brasil, 27/11/2026)
-├── descricao.txt               # descricao do evento, horario e coordenadas
-├── video_pluma.mp4, test1.mp4, test2.mp4, test3.mp4   # Pixabay (teste, treino, validacao, negativo)
-├── era5/era5_incendio_20261127.grib
-├── modelos/yolo_pluma_exp01.pt, yolo_pluma_exp02.pt
-├── dataset_yolo_chamine/       # quadros de chamine anotados a mao (treino do exp02)
-├── dataset/                    # quadros extraidos, anotacoes, registros
-└── resultados/                 # saidas do notebook
+├── Incendio_Pluma.mp4                 # vem de docs/dados_drive/ (obrigatorio)
+├── era5/
+│   └── era5_incendio_20261127.grib    # vem de docs/dados_drive/era5/ (obrigatorio no local)
+├── modelos/
+│   └── yolo_pluma_exp02.pt            # vem de docs/dados_drive/modelos/ (senao, treina do zero)
+├── video_pluma.mp4, test1.mp4, test2.mp4, test3.mp4   # opcionais (Pixabay), nao vem no repo
+├── dataset/                           # CRIADA pelo notebook (quadros, anotacoes, registros)
+└── resultados/                        # CRIADA pelo notebook (saidas)
 ```
 
-No Colab, a pasta fica em `MyDrive/modelagem`. Na execução local, fica em `dados_locais/modelagem` (ignorada pelo Git).
+### O que você não precisa colocar
+
+- **`dataset/` e `resultados/`**: criadas automaticamente pelo notebook na primeira execução. Não crie à mão.
+- **Vídeos secundários** (`video_pluma`, `test1`, `test2`, `test3`): opcionais. Só o `Incendio_Pluma.mp4` é obrigatório; o notebook roda a análise completa só com ele. Se um secundário faltar, o notebook avisa e segue sem quebrar. Para usá-los, baixe do [Pixabay](https://pixabay.com/) (ex.: `video_pluma` = [chaminé 200191](https://pixabay.com/videos/industrial-chimney-white-smoke-200191/), Pixabay Content License) e renomeie para `video_pluma.mp4`, `test1.mp4`, `test2.mp4`, `test3.mp4` na raiz de `modelagem/`.
+- **`descricao.txt`**: não é usado. O horário e as coordenadas do evento estão no próprio notebook (`INFO_CAPTURA`, célula 4).
+- **Máscaras de referência** (`dataset/anotacoes/referencias_Incendio_Pluma.json`): opcionais; geradas por `anotar_referencias.py` (veja "Como executar"). Sem elas, as seções 6 e 7 calculam só as medidas que não dependem da referência.
 
 ## Como executar
 
-**Google Colab:** ative a GPU, abra o notebook e rode *Ambiente de execução → Executar tudo*. A primeira célula instala as versões fixas. O Drive é montado e os dados são lidos de `MyDrive/modelagem`. O arquivo do ERA5 já vem na pasta; se ele faltar, o notebook baixa do CDS usando o Secret `CDSAPI_KEY`.
+**Google Colab:** copie o conteúdo de `docs/dados_drive/` para `MyDrive/modelagem/` (mantendo as subpastas `era5/` e `modelos/`). Ative a GPU, abra o notebook e rode *Ambiente de execução → Executar tudo*. A primeira célula instala as versões fixas. O Drive é montado e os dados são lidos de `MyDrive/modelagem`. Se o arquivo do ERA5 faltar, o notebook baixa do CDS usando o Secret `CDSAPI_KEY`.
 
 **Local (Linux com GPU NVIDIA):**
 
@@ -55,7 +75,7 @@ uv pip install -p .venv/bin/python -r requirements.txt
 1. Vídeo principal, metadados e definição de pluma (§1, §3)
    - 1b. Divisão dos dados (§2, §4, §5)
    - 1c. Anotações e dataset YOLO (§6)
-   - 1d. Treino, avaliação e escolha do peso do YOLO (§6)
+   - 1d. Treino e avaliação do YOLO (§6)
 2. Prompt no quadro inicial pela caixa do YOLO (§7)
 3. Propagação do SAM 2.1 pelo vídeo (§7)
 4. Atributos por quadro, detecção e análise temporal (§7, §8)
