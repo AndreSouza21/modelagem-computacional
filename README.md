@@ -1,10 +1,29 @@
+**VIDEO DE APRESENTAÇÃO: https://youtu.be/XFRYe9O5cZ8**
+
+
 # Detecção e análise de pluma em vídeo
 
 Projeto da disciplina Modelagem Computacional (Profa. Raquel Lobosco, UNIFESP).
 
 **Grupo:** André Ferreira Santos (176013), André Souza de Almeida (176024)
 
+> **Antes de rodar**, leia a seção [Dados](#dados): os arquivos do vídeo, do ERA5 e do peso do YOLO precisam ser copiados para a pasta que o notebook lê.
+
 O notebook `deteccao_pluma_video.ipynb` detecta, segmenta e caracteriza a pluma de fumaça do incêndio em uma indústria química em Jandira/Itapevi (SP), em 27/11/2026, e compara o deslocamento aparente da fumaça com o vento do ERA5. O fluxo é: vídeo → recorte da área útil → YOLO (caixa candidata) → SAM 2.1 (máscara propagada no vídeo) → atributos por quadro e análise temporal → validação das máscaras → super-resolução → ERA5 → comparação com o vento → respostas às perguntas de pesquisa.
+
+## Sobre o vídeo
+
+O vídeo principal é `Incendio_Pluma.mp4`. Os campos abaixo também estão no notebook, em `INFO_CAPTURA` (célula 4).
+
+| Campo | Valor |
+|---|---|
+| Fonte | [CNN Brasil, reportagem de 27/11/2026](https://www.cnnbrasil.com.br/nacional/sudeste/sp/video-incendio-de-grandes-proporcoes-atinge-industria-quimica-na-grande-sp/) (vídeo de celular reeditado no VEED) |
+| Câmera | celular na vertical, na mão, modelo desconhecido |
+| Local | Via de Acesso João de Góes (SPA-032/280), limite Jandira/Itapevi, SP |
+| Coordenadas | lat −23.51899, lon −46.91287 (posição da indústria, não da câmera; incerteza ~1 km) |
+| Horário | 27/11/2026, entre 14:00 e 15:00 UTC (fuso original UTC−3, América/São Paulo) — aproximado |
+| Azimute da câmera | desconhecido (estimado indiretamente na seção 9) |
+| Condições | céu nublado uniforme, luz difusa, fumaça escura de alto contraste |
 
 ## Arquivos
 
